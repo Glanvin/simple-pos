@@ -1,4 +1,4 @@
-# Counterpoint POS
+# Simple POS
 
 A café point of sale built with object-oriented JavaScript, Bootstrap 5.3, Bootstrap Icons and Chart.js. Each browser starts with 16 photographed products and 60 days of example sales in Philippine pesos.
 
@@ -23,7 +23,7 @@ Open [the development server](http://127.0.0.1:5173). The page opens on the admi
 ## Deploy to Vercel
 
 1. Push the project to GitHub and import the repository in Vercel.
-2. Set the Root Directory to the folder containing [package.json](package.json) and [vercel.json](vercel.json). Leave it at the repository root if Counterpoint has its own repository.
+2. Set the Root Directory to the folder containing [package.json](package.json) and [vercel.json](vercel.json). Leave it at the repository root if Simple POS has its own repository.
 3. Deploy. The [project configuration](https://vercel.com/docs/project-configuration/vercel-json) selects the Other preset, runs `npm ci` and `npm run build`, and publishes `dist/`. No environment variables or database connection are needed.
 
 Each deployment origin gets its own browser storage. Local development, preview URLs and the production URL will have separate records. For other static hosts including GitHub Pages, publish the contents of `dist/` after building.

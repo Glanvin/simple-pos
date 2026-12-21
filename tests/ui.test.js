@@ -95,6 +95,8 @@ test('sign out persists and PIN entry rejects incorrect credentials', () => {
   click('[data-action=logout]');
   const next = app(w.localStorage);
   assert.ok(next.find('#signin'));
+  assert.equal(next.w.document.title, 'Sign in · Simple POS');
+  assert.equal(next.find('.brand').textContent, 'Simple POS');
   next.enter('#username', 'cashier');
   next.enter('#pin', '9999');
   next.click('#signin button[type=submit]');
@@ -176,7 +178,7 @@ test('XLSX import previews changes without saving until confirmed', async () => 
   for (let i = 0; i < 50 && find('[data-action=apply]').disabled; i++)
     await new Promise((resolve) => setTimeout(resolve, 10));
   assert.match(find('#preview').textContent, /1 product/);
-  assert.equal(w.localStorage.getItem('counterpoint.store.v1').includes('Peach juice'), false);
+  assert.equal(w.localStorage.getItem('simple-pos.store.v1').includes('Peach juice'), false);
   click('[data-action=apply]');
   enter('#search', 'peach');
   assert.match(find('tbody').textContent, /65.80/);
@@ -193,17 +195,21 @@ test('narrow date ranges keep chart labels spaced and cover the final day', () =
 test('inventory XLSX export is available from the admin toolbar and retains SKU and price', async () => {
   const { click, w } = app();
   click('[data-page=inventory]');
-  let file;
+  let file, filename;
   w.URL.createObjectURL = (blob) => {
     file = blob;
     return 'blob:test';
   };
   w.document.addEventListener('click', (e) => {
-    if (e.target.download) e.preventDefault();
+    if (e.target.download) {
+      filename = e.target.download;
+      e.preventDefault();
+    }
   });
   click('[data-action=export-inventory]');
   for (let i = 0; i < 50 && !file; i++) await new Promise((resolve) => setTimeout(resolve, 10));
   assert.ok(file && file.size > 0);
+  assert.equal(filename, 'simple-pos-inventory.xlsx');
   const data = await sheets().importInventory(new Uint8Array(await file.arrayBuffer()), []);
   assert.equal(data.products[0].sku, 'CP-101');
   assert.equal(data.products[0].price, 16500);
@@ -230,12 +236,12 @@ test('a stale checkout cannot overwrite a newer store version', () => {
   click('[data-page=pos]');
   click('[data-add="CP-101"]');
   click('[data-action=checkout]');
-  const db = JSON.parse(w.localStorage.getItem('counterpoint.store.v1'));
+  const db = JSON.parse(w.localStorage.getItem('simple-pos.store.v1'));
   db.products[0].stock = 0;
-  w.localStorage.setItem('counterpoint.store.v1', JSON.stringify(db));
+  w.localStorage.setItem('simple-pos.store.v1', JSON.stringify(db));
   click('#payment button[type=submit]');
   assert.match(find('dialog [role=alert]').textContent, /another tab/);
-  assert.equal(JSON.parse(w.localStorage.getItem('counterpoint.store.v1')).products[0].stock, 0);
+  assert.equal(JSON.parse(w.localStorage.getItem('simple-pos.store.v1')).products[0].stock, 0);
 });
 
 test('a product edit that fails validation leaves inventory intact', () => {
@@ -250,10 +256,10 @@ test('a product edit that fails validation leaves inventory intact', () => {
     category: 'Coffee',
   }))
     enter('#product-' + k, v);
-  const before = w.localStorage.getItem('counterpoint.store.v1');
+  const before = w.localStorage.getItem('simple-pos.store.v1');
   click('#product-form button[type=submit]');
   assert.match(find('dialog [role=alert]').textContent, /already exists/);
-  assert.equal(w.localStorage.getItem('counterpoint.store.v1'), before);
+  assert.equal(w.localStorage.getItem('simple-pos.store.v1'), before);
 });
 
 test('best-seller period controls drive the dashboard and the full list independently of chart range', () => {
@@ -308,9 +314,9 @@ test('a cashier applies a voucher, uses the cash keypad and prints, downloads or
     }
   });
   click('[data-action=ereceipt]');
-  assert.match(filename, /receipt-\d+\.html$/);
+  assert.match(filename, /^simple-pos-receipt-\d+\.html$/);
   const html = await blob.text();
-  for (const label of ['SAVE10', 'VAT', '148.50', '351.50', 'Iced Caramel Latte'])
+  for (const label of ['Simple POS', 'SAVE10', 'VAT', '148.50', '351.50', 'Iced Caramel Latte'])
     assert.ok(html.includes(label));
   let shared;
   w.navigator.share = async (payload) => (shared = payload);
@@ -356,11 +362,11 @@ test('a declined tap retains the order and a demo approval creates one clearly m
   click('[data-add="CP-101"]');
   click('[data-action=checkout]');
   click('input[value="Tap to Pay"]');
-  const before = w.localStorage.getItem('counterpoint.store.v1');
+  const before = w.localStorage.getItem('simple-pos.store.v1');
   click('[data-action=decline]');
   assert.match(find('#terminal').textContent, /declined/i);
   assert.equal(find('#payment button[type=submit]').disabled, true);
-  assert.equal(w.localStorage.getItem('counterpoint.store.v1'), before);
+  assert.equal(w.localStorage.getItem('simple-pos.store.v1'), before);
   click('[data-action=approve]');
   click('#payment button[type=submit]');
   assert.match(find('.receipt').textContent, /DEMO-/);
@@ -467,7 +473,7 @@ test('an existing store gets the manager profile and keeps the old receipt rate 
   click('[data-discount=pwd]');
   click('[data-action=checkout]');
   click('#payment button[type=submit]');
-  const key = 'counterpoint.store.v1';
+  const key = 'simple-pos.store.v1';
   const old = JSON.parse(w.localStorage.getItem(key));
   old.users = old.users.filter((u) => u.role !== 'Manager');
   delete old.concessions;

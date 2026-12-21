@@ -1,4 +1,4 @@
-import { esc, secondary, primary } from './markup.js';
+import { appName, esc, secondary, primary } from './markup.js';
 import { format, sum } from '../domain/products.js';
 import { receiptStyles } from './receiptStyles.js';
 
@@ -76,7 +76,7 @@ export class Receipt {
     } else {
       this.payment.push(['Amount paid', format(sale.paid ?? sale.total)]);
     }
-    this.footer = 'Counterpoint · Demo receipt';
+    this.footer = appName + ' · Demo receipt';
   }
 
   markup() {

@@ -1,11 +1,20 @@
-const DB_KEY = 'counterpoint.store.v1';
-const USER_KEY = 'counterpoint.profile';
+const DB_KEY = 'simple-pos.store.v1';
+const USER_KEY = 'simple-pos.profile';
+
+function migrateKey(storage, oldKey, newKey) {
+  const value = storage.getItem(oldKey);
+  if (value === null || storage.getItem(newKey) !== null) return;
+  storage.setItem(newKey, value);
+  storage.removeItem(oldKey);
+}
 
 export class LocalStore {
   #storage;
   #saved;
 
   constructor(storage) {
+    migrateKey(storage, 'counterpoint.store.v1', DB_KEY);
+    migrateKey(storage, 'counterpoint.profile', USER_KEY);
     this.#storage = storage;
     this.#saved = storage.getItem(DB_KEY);
   }

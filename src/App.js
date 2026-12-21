@@ -8,7 +8,7 @@ import { CatalogView } from './ui/CatalogView.js';
 import { Layout, pages, adminPages } from './ui/Layout.js';
 import { Filters } from './ui/Filters.js';
 import { Dialogs } from './ui/Dialogs.js';
-import { esc, empty, photo, primary, secondary } from './ui/markup.js';
+import { appName, esc, empty, photo, primary, secondary } from './ui/markup.js';
 
 export class App {
   #filters = new Filters();
@@ -111,7 +111,7 @@ export class App {
     this.#charts.destroy();
     const root = this.find('#app');
     if (!this.store.user) {
-      this.document.title = 'Sign in · Counterpoint';
+      this.document.title = 'Sign in · ' + appName;
       root.innerHTML = this.layout.signInPage();
       return;
     }
@@ -125,7 +125,7 @@ export class App {
       settings: () => this.layout.settings(),
     };
     const page = this.layout.page;
-    this.document.title = pages[page][0] + ' · Counterpoint';
+    this.document.title = pages[page][0] + ' · ' + appName;
     root.innerHTML = this.layout.workspace(views[page]());
     this.#charts.draw(this.document);
   }
@@ -239,13 +239,13 @@ export class App {
     const blob = new this.window.Blob([await workbook], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     });
-    this.#saveFile('counterpoint-' + name + '.xlsx', blob);
+    this.#saveFile(name + '.xlsx', blob);
   }
 
   #saveFile(filename, blob) {
     const link = this.document.createElement('a');
     link.href = this.window.URL.createObjectURL(blob);
-    link.download = filename;
+    link.download = 'simple-pos-' + filename;
     this.document.body.append(link);
     link.click();
     link.remove();
@@ -282,7 +282,7 @@ export class App {
     checkout: () => this.checkout.open(),
     ereceipt: () =>
       this.#saveFile(
-        'counterpoint-receipt-' + this.#receipt.sale.id + '.html',
+        'receipt-' + this.#receipt.sale.id + '.html',
         new this.window.Blob([this.#receipt.html], { type: 'text/html;charset=utf-8' })
       ),
     share: () => this.#receipt.share(this.window),

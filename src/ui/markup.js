@@ -18,8 +18,9 @@ export const photo = (p) =>
     : `<span class="photo" style="background-position:${((p.photo % 4) * 100) / 3}% ${
         (Math.floor(p.photo / 4) * 100) / 3
       }%" aria-hidden="true"></span>`;
+export const appName = 'Simple POS';
 export const logo =
-  '<div class="brand"><img src="assets/logo.svg" width="37" height="37" alt="">Counterpoint</div>';
+  `<div class="brand"><img src="assets/logo.svg" width="37" height="37" alt="">${appName}</div>`;
 export const avatar = (u) =>
   `<span class="avatar">${esc(
     u.name
