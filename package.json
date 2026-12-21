@@ -1,0 +1,24 @@
+{
+  "name": "counterpoint-pos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A café point of sale and analytics demo for the browser",
+  "scripts": {
+    "dev": "esbuild src/main.js --bundle --target=es2022 --outfile=public/app.js --servedir=public --serve=127.0.0.1:5173 --watch",
+    "build": "node scripts/prepare.js && esbuild src/main.js --bundle --target=es2022 --minify --outfile=dist/app.js",
+    "preview": "esbuild --servedir=dist --serve=127.0.0.1:4173",
+    "pretest": "npm run build",
+    "test": "node --test --test-isolation=none tests/*.test.js"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "jsdom": "31.0.1"
+  }
+}

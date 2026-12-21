@@ -1,0 +1,111 @@
+/* Minimal defaults for the components in use if the Bootstrap CDN is unavailable.
+   The full Bootstrap stylesheet takes precedence over this cascade layer. */
+@layer fallback {
+  :root {
+    --bs-blue: #0d6efd;
+    --bs-primary: #0d6efd;
+    --bs-danger: #dc3545;
+    --bs-green: #198754;
+    --bs-orange: #fd7e14;
+    --bs-purple: #6f42c1;
+    --bs-body-color: #212529;
+    --bs-secondary-color: #6c757d;
+    --bs-border-color: #dee2e6;
+    --bs-light: #f8f9fa;
+    --bs-font-sans-serif: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body,
+  h1,
+  h2,
+  p,
+  ul,
+  ol,
+  fieldset,
+  legend {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    color: var(--bs-body-color);
+    font: 1rem/1.5 var(--bs-font-sans-serif);
+  }
+  button,
+  input,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .btn,
+  .form-control,
+  .form-select {
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.4rem;
+    background: white;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .form-control,
+  .form-select {
+    display: block;
+    width: 100%;
+  }
+  .form-select {
+    padding-right: 2.2rem;
+    appearance: none;
+    background: no-repeat white right 0.75rem center/1rem 0.8rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23343a40' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  .btn-primary {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+  }
+  .btn-primary:hover {
+    background: #0b5ed7;
+  }
+  .btn-danger {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+  }
+  .btn-outline-danger {
+    color: #dc3545;
+    border-color: #dc3545;
+  }
+  fieldset {
+    border: 0;
+    min-width: 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
